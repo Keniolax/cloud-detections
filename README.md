@@ -5,9 +5,9 @@ Detect attacks on an AWS account from its cloud logs, not from host logs.
 This lab turns on a CloudTrail trail, emulates seven real attacker techniques
 with [Stratus Red Team](https://stratus-red-team.cloud/), and detects each one
 from the trail. Every technique has a [Sigma](https://sigmahq.io/) rule, a Wazuh
-rule converted from it, and an Athena SQL query. The week before this one
-(week 10) scanned an account's *configuration*; this week watches what someone
-*does* in the account.
+rule converted from it, and an Athena SQL query. A posture scan
+([aws-cspm-lab](https://github.com/Keniolax/aws-cspm-lab)) checks an account's
+*configuration*; this lab watches what someone *does* in the account.
 
 ## What it does
 
@@ -17,7 +17,7 @@ rule converted from it, and an Athena SQL query. The week before this one
    partition projection; and a least-privilege IAM identity for the SIEM that can
    read only the trail bucket.
 2. **Emulates attacks** with Stratus Red Team, across five ATT&CK tactics.
-3. **Ships the logs** to a Wazuh SIEM (the week-1 lab's manager), which reads the
+3. **Ships the logs** to a Wazuh SIEM (the [home-soc-lab](https://github.com/Keniolax/home-soc-lab) manager), which reads the
    trail bucket with its own read-only keys and raises an alert per technique.
 4. **Queries the same logs** with Athena, as a second, SIEM-free way to detect.
 5. **Proves it**: a verify script passes only if every technique was detected,
@@ -78,7 +78,8 @@ A detection is a filter on those fields.
 - `convert/sigma_to_wazuh.py` turns each Sigma rule into a **Wazuh rule**
   (`wazuh/local_rules.xml`), a child of Wazuh's AWS base rule that matches the
   same fields as `aws.eventName`, `aws.eventSource`, and so on. This reuses the
-  week-5 converter's approach for a new rule class.
+  [detections](https://github.com/Keniolax/detections) converter's approach for a
+  new rule class.
 - The **Athena SQL** (`athena/`) is the same filter as a query over the raw logs
   in S3, for when there is no SIEM.
 
@@ -87,7 +88,7 @@ truth that keeps them in step.
 
 ## What was learned
 
-- **Cloud detection reads a different log.** Weeks 1–8 read host logs (a Linux
+- **Cloud detection reads a different log.** My earlier labs read host logs (a Linux
   machine's auth log, file changes, network captures). An attacker in a cloud
   account leaves no host log; the record of what they did is CloudTrail. The
   sensor moves from the machine to the account's own audit trail.
@@ -109,4 +110,3 @@ truth that keeps them in step.
   for the first 30 days) and the comparison column fills in. The lab records the
   limit rather than hiding it.
 
-Longer notes, the mechanism and the mistakes are in the bootcamp study book.
