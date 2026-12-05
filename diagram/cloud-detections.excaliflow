@@ -29,13 +29,13 @@
       "updated": 1793766038566,
       "link": null,
       "locked": false,
-      "text": "Week 11 - Cloud-native detection: CloudTrail -> SIEM + Athena",
+      "text": "Cloud-native detection: CloudTrail -> SIEM + Athena",
       "fontSize": 24,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "Week 11 - Cloud-native detection: CloudTrail -> SIEM + Athena",
+      "originalText": "Cloud-native detection: CloudTrail -> SIEM + Athena",
       "lineHeight": 1.25
     },
     {
